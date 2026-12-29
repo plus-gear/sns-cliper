@@ -1,0 +1,132 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        android:key="cookies_entry"
+        app:icon="@drawable/baseline_cookie_24"
+        android:title="@string/cookies"/>
+
+
+
+    <Preference
+        android:key="appearance"
+        app:icon="@drawable/ic_settings"
+        android:title="@string/general"/>
+
+    <Preference
+        android:key="folders"
+        app:icon="@drawable/baseline_folder_24"
+        android:title="@string/directories"/>
+
+    <Preference
+        android:key="downloading"
+        app:icon="@drawable/ic_downloads"
+        android:title="@string/downloads"/>
+
+    <Preference
+        android:key="processing"
+        app:icon="@drawable/baseline_star_half_24"
+        android:title="@string/processing"/>
+
+    <Preference
+        android:key="updating"
+        app:icon="@drawable/ic_update"
+        android:title="@string/updating"/>
+
+    <Preference
+        android:key="gallery"
+        app:icon="@drawable/ic_image"
+        android:summary="@string/gallery_settings_summary"
+        android:title="@string/gallery"/>
+
+    <Preference
+        android:key="advanced"
+        app:icon="@drawable/baseline_settings_suggest_24"
+        android:title="@string/advanced"/>
+
+    <PreferenceCategory android:title="@string/backup_restore">
+        <Preference
+            app:icon="@drawable/baseline_save_alt_24"
+            app:key="backup"
+            app:title="@string/backup"/>
+
+        <Preference
+            app:icon="@drawable/baseline_restore_page_24"
+            app:key="restore"
+            app:title="@string/restore"/>
+
+        <SwitchPreferenceCompat
+            android:widgetLayout="@layout/preferece_material_switch"
+            app:defaultValue="true"
+            app:icon="@drawable/ic_clock"
+            app:key="automatic_backup"
+            android:summary="@string/automatic_backup_summary"
+            app:title="@string/automatic_backup" />
+
+        <Preference
+            app:icon="@drawable/baseline_folder_24"
+            android:summary=""
+            app:key="backup_path"
+            app:title="@string/backup_path" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="advanced_tools_category"
+        android:title="@string/show_advanced_tools">
+        <Preference
+            android:key="terminal_entry"
+            app:icon="@drawable/ic_terminal"
+            android:title="@string/terminal"/>
+        <Preference
+            android:key="logs_entry"
+            app:icon="@drawable/ic_baseline_file_open_24"
+            android:title="@string/logs"/>
+        <Preference
+            android:key="command_templates_entry"
+            app:icon="@drawable/ic_baseline_keyboard_arrow_right_24"
+            android:title="@string/command_templates"/>
+        <Preference
+            android:key="observe_sources_entry"
+            app:icon="@drawable/baseline_calendar_month_24"
+            android:title="@string/observe_sources"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/about" >
+        <Preference
+            app:icon="@drawable/baseline_exit_to_app_24"
+            app:key="package_name"
+            app:title="@string/package_name" />
+
+        <Preference
+            app:icon="@drawable/ic_translate"
+            app:key="translators"
+            app:summary="@string/translators_summary"
+            app:title="@string/translators" />
+
+        <Preference
+            app:icon="@drawable/ic_license"
+            app:key="license"
+            app:summary="GNU General Public License v3.0"
+            app:title="@string/license">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/deniscerri/ytdlnis/blob/main/LICENSE" />
+        </Preference>
+
+        <Preference
+            app:icon="@drawable/ic_code"
+            app:key="rreth"
+            app:summary="@string/original_source_summary"
+            app:allowDividerBelow="true"
+            app:title="@string/original_source">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/deniscerri/ytdlnis" />
+        </Preference>
+
+
+    </PreferenceCategory>
+
+
+</PreferenceScreen>

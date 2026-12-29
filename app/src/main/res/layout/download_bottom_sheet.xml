@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+    android:scrollbars="none"
+    android:orientation="vertical"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include layout="@layout/gallery_preview" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:visibility="gone"
+                android:layout_width="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:id="@+id/shimmer_loading_title"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/bottom_sheet_loading_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:singleLine="false"
+                    android:text="@string/fetching_data"
+                    android:textSize="22sp" />
+
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+
+            <TextView
+                android:id="@+id/bottom_sheet_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:maxLines="2"
+                android:singleLine="false"
+                android:text="@string/download"
+                android:textSize="22sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:visibility="gone"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/shimmer_loading_title"
+                android:id="@+id/shimmer_loading_subtitle"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:singleLine="false"
+                    android:text="@string/press_cancel"
+                    android:textSize="12sp" />
+
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+            <TextView
+                android:id="@+id/bottom_sheet_subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:maxLines="2"
+                android:singleLine="false"
+                android:text="@string/configure_download"
+                android:textSize="12sp"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/bottom_sheet_title" />
+
+            <!-- the subtitle and its loading placeholder replace each other -->
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/bottomsheet_header_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="bottom_sheet_subtitle,shimmer_loading_subtitle" />
+
+            <Button
+                android:id="@+id/bottomsheet_schedule_button"
+                style="@style/Widget.Material3Expressive.Button.IconButton.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:outlineProvider="none"
+                app:icon="@drawable/ic_clock"
+                android:contentDescription="@string/schedule"
+                app:layout_constraintBottom_toBottomOf="@+id/bottomsheet_download_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/bottomsheet_download_button" />
+
+            <!-- the button keeps its own background, so ripple and disabled state work; its tint lets this through -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/bg_brand_gradient_rounded"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="@+id/bottomsheet_download_button"
+                app:layout_constraintEnd_toEndOf="@+id/bottomsheet_download_button"
+                app:layout_constraintStart_toStartOf="@+id/bottomsheet_download_button"
+                app:layout_constraintTop_toTopOf="@+id/bottomsheet_download_button" />
+
+            <Button
+                android:id="@+id/bottomsheet_download_button"
+                style="@style/Widget.Material3Expressive.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="16dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="60dp"
+                android:outlineProvider="none"
+                android:text="@string/download"
+                android:textColor="@color/brand_cta_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/brand_cta_container"
+                app:icon="@drawable/ic_down"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:iconTint="@color/brand_cta_content"
+                app:shapeAppearance="@style/ShapeAppearance.Brand.Button"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/bottomsheet_schedule_button"
+                app:layout_constraintTop_toBottomOf="@+id/bottomsheet_header_barrier"
+                app:layout_goneMarginStart="0dp" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/download_tablayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:backgroundTint="@android:color/transparent"
+            app:tabGravity="start"
+            app:tabMinWidth="0dp"
+            app:tabMode="scrollable">
+
+
+        </com.google.android.material.tabs.TabLayout>
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/download_viewpager"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+
+            <!-- split-button look; each button keeps its own colors -->
+            <com.google.android.material.button.MaterialButtonGroup
+                android:id="@+id/bottomsheet_link_group"
+                style="@style/Widget.App.SplitButtonGroup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:layout_marginEnd="16dp"
+                android:gravity="center_vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/bottom_sheet_link"
+                    style="@style/Widget.App.Button.ElevatedButton.Flat"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:singleLine="true"
+                    android:text="@string/url"
+                    android:textAlignment="textStart"
+                    android:outlineProvider="none"
+                    android:stateListAnimator="@null"
+                    android:textSize="13sp"
+                    app:icon="@drawable/ic_link" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/bottomsheet_incognito"
+                    style="@style/Widget.Material3Expressive.Button.IconButton.Filled"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:alpha="0.3"
+                    android:contentDescription="@string/incognito"
+                    android:outlineProvider="none"
+                    app:icon="@drawable/ic_incognito_backgroundless" />
+
+            </com.google.android.material.button.MaterialButtonGroup>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+        <!-- shown while the card has no fetched data -->
+        <LinearLayout
+            android:id="@+id/unfetched_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:paddingBottom="10dp"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/update_item"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:outlineProvider="none"
+                android:text="@string/update"
+                app:icon="@drawable/ic_update"
+                app:iconGravity="textStart" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/switch_engine"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_marginStart="8dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:outlineProvider="none"
+                android:singleLine="true"
+                android:visibility="gone"
+                app:icon="@drawable/baseline_compare_arrows_24"
+                app:iconGravity="textStart" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>
